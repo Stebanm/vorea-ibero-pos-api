@@ -19,6 +19,13 @@ export interface UserChangePasswordApplicationParams {
 
 
 
+export interface UserDeleteApplicationParams {
+    tenantId: string;
+    requesterId: string;
+    userId: string;
+}
+
+
 export interface UserUpdateApplicationParams extends Partial<
     Omit<
         UserPrimitives,

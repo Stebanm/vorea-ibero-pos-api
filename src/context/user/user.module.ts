@@ -12,6 +12,7 @@ import {
   BranchChecker,
   ChangeUserPasswordUseCase,
   CreateUserUseCase,
+  DeleteUserUseCase,
   ListUsersUseCase,
   PasswordHasher,
   ReassignUserUseCase,
@@ -19,9 +20,10 @@ import {
   TenantChecker,
   ToggleUserStatusUseCase,
   UpdateUserUseCase,
+  UserHistoryChecker,
 } from "./application";
 import { UserRepository } from "./domain";
-import { Argon2PasswordHasher, BranchCheckerAdapter, RolFinderAdapter, TenantCheckerAdapter, UserController, UserModel, TypeOrmUserRepository } from "./infrastructure";
+import { Argon2PasswordHasher, BranchCheckerAdapter, RolFinderAdapter, TenantCheckerAdapter, UserController, UserHistoryCheckerAdapter, UserModel, TypeOrmUserRepository } from "./infrastructure";
 
 
 @Module({
@@ -58,6 +60,11 @@ import { Argon2PasswordHasher, BranchCheckerAdapter, RolFinderAdapter, TenantChe
     {
       provide: RolFinder,
       useClass: RolFinderAdapter,
+    },
+
+    {
+      provide: UserHistoryChecker,
+      useClass: UserHistoryCheckerAdapter,
     },
 
     {
@@ -124,6 +131,15 @@ import { Argon2PasswordHasher, BranchCheckerAdapter, RolFinderAdapter, TenantChe
         branchChecker: BranchChecker,
       ) => new ReassignUserUseCase(repository, rolFinder, branchChecker),
       inject: [UserRepository, RolFinder, BranchChecker],
+    },
+
+    {
+      provide: DeleteUserUseCase,
+      useFactory: (
+        repository: UserRepository,
+        historyChecker: UserHistoryChecker,
+      ) => new DeleteUserUseCase(repository, historyChecker),
+      inject: [UserRepository, UserHistoryChecker],
     },
 
     {

@@ -4,6 +4,7 @@ export * from './persistence/typeorm/typeorm-user.repository';
 export * from './persistence/adapters/rol-finder.adapter';
 export * from './persistence/adapters/tenant-checker.adapter';
 export * from './persistence/adapters/branch-checker.adapter';
+export * from './persistence/adapters/user-history-checker.adapter';
 export * from './http/dto/create-user.dto';
 export * from './http/dto/update-user.dto';
 export * from './http/user.controller';

@@ -196,3 +196,27 @@ export class UnauthorizedPasswordChangeException extends DomainException {
     });
   }
 }
+
+
+/**
+ * El usuario ya tiene cajas, órdenes o pagos a su nombre. Borrarlo dejaría esos registros
+ * sin responsable, así que se pide desactivarlo en su lugar.
+ */
+export class UserHasHistoryException extends DomainException {
+  constructor(userId: string) {
+    super({
+      code: "1218",
+      detail: `El usuario '${userId}' tiene movimientos registrados y no se puede eliminar.`,
+    });
+  }
+}
+
+
+export class CannotDeleteOwnUserException extends DomainException {
+  constructor() {
+    super({
+      code: "1219",
+      detail: "Un usuario no puede eliminar su propia cuenta.",
+    });
+  }
+}

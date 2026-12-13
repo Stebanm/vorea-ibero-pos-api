@@ -88,6 +88,12 @@ export class TypeOrmUserRepository extends UserRepository {
   }
 
 
+  /** Las sesiones del usuario se borran en cascada desde la base. */
+  public async delete(userId: string, tenantId: string): Promise<void> {
+    await this.userRepository.delete({ userId, tenantId });
+  }
+
+
   /** Ejecuta la consulta y devuelve el primer usuario con el código de su rol, o null si no hay ninguno. */
   private async findOne(query: SelectQueryBuilder<UserModel>): Promise<UserAggregate | null> {
     const { entities, raw } = await query.getRawAndEntities<UserRolRow>();

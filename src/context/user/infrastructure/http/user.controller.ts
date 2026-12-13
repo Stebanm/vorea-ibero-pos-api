@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Patch,
   Post,
@@ -15,6 +16,7 @@ import { UserListResponse } from "../../domain";
 import {
   ChangeUserPasswordUseCase,
   CreateUserUseCase,
+  DeleteUserUseCase,
   ListUsersUseCase,
   ReassignUserUseCase,
   ToggleUserStatusUseCase,
@@ -23,6 +25,7 @@ import {
 
 import { ChangeUserPasswordDto } from "./dto/change-user-password.dto";
 import { CreateUserDto } from "./dto/create-user.dto";
+import { DeleteUserDto } from "./dto/delete-user.dto";
 import { ReassignUserDto } from "./dto/reassign-user.dto";
 import { SearchUsersDto } from "./dto/search-users.dto";
 import { ToggleUserStatusDto } from "./dto/toggle-user-status.dto";
@@ -37,6 +40,7 @@ export class UserController {
   private readonly changeUserPassword: ChangeUserPasswordUseCase;
   private readonly toggleUserStatus: ToggleUserStatusUseCase;
   private readonly reassignUser: ReassignUserUseCase;
+  private readonly deleteUser: DeleteUserUseCase;
 
 
   constructor(
@@ -46,6 +50,7 @@ export class UserController {
     changeUserPassword: ChangeUserPasswordUseCase,
     toggleUserStatus: ToggleUserStatusUseCase,
     reassignUser: ReassignUserUseCase,
+    deleteUser: DeleteUserUseCase,
   ) {
     this.listUsers = listUsers;
     this.createUser = createUser;
@@ -53,6 +58,7 @@ export class UserController {
     this.changeUserPassword = changeUserPassword;
     this.toggleUserStatus = toggleUserStatus;
     this.reassignUser = reassignUser;
+    this.deleteUser = deleteUser;
   }
 
 
@@ -128,6 +134,20 @@ export class UserController {
       ...dto,
       tenantId: user.tenantId,
       branchId: dto.branchId ?? null,
+    });
+  }
+
+
+  @Delete("delete")
+  @ResponseMessage("Usuario eliminado exitosamente.")
+  public async delete(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: DeleteUserDto,
+  ): Promise<void> {
+    await this.deleteUser.execute({
+      tenantId: user.tenantId,
+      requesterId: user.userId,
+      userId: dto.userId,
     });
   }
 }

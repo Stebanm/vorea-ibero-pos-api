@@ -87,9 +87,11 @@ export const RESPONSE_CATALOG: Record<string, CatalogEntryResponse> = {
     '1212': { status: ResponseStatus.Error, category: ErrorCategory.NotFound, message: 'El correo electrónico ya se encuentra registrado.' },
     '1213': { status: ResponseStatus.Error, category: ErrorCategory.NotFound, message: 'El usuario ya se encuentra activo.' },
     '1214': { status: ResponseStatus.Error, category: ErrorCategory.NotFound, message: 'El usuario ya se encuentra inactivo.' },
-    '1215': { status: ResponseStatus.Error, category: ErrorCategory.NotFound, message: 'El usuario ya se encuentra inactivo.' },
+    '1215': { status: ResponseStatus.Error, category: ErrorCategory.NotFound, message: 'El usuario indicado no existe.' },
     '1216': { status: ResponseStatus.Error, category: ErrorCategory.Conflict, message: 'La sucursal ya se encuentra desactivada.' },
     '1217': { status: ResponseStatus.Error, category: ErrorCategory.Conflict, message: 'La sucursal ya se encuentra activa.' },
+    '1218': { status: ResponseStatus.Error, category: ErrorCategory.Conflict, message: 'El usuario tiene movimientos registrados y no se puede eliminar. Desactívalo para conservar su historial.' },
+    '1219': { status: ResponseStatus.Error, category: ErrorCategory.Conflict, message: 'No puedes eliminar tu propia cuenta.' },
 
     // Rangos de códigos de error del módulo de productos. Cada parte tiene 20
     // códigos para crecer. Los del 1421 al 1440 y del 1461 al 1499 quedan libres.

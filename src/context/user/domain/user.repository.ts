@@ -11,4 +11,5 @@ export abstract class UserRepository {
   abstract findByEmail(email: string, tenantId: string): Promise<UserAggregate | null>;
   abstract list(params: UserListFilters): Promise<Paginated<UserListResponse>>
   abstract update(user: UserAggregate): Promise<void>;
+  abstract delete(userId: string, tenantId: string): Promise<void>;
 }
